@@ -189,7 +189,7 @@ The display, drawn by the same code that runs in the pedal:
 [VT1_assembly_drawing.pdf](fab/assembly/VT1_assembly_drawing.pdf). 106 BOM lines, 322 parts (300 surface-mount, 22
 through-hole), top side only. Coordinates are in millimetres from the lower-left board corner. Every line carries a
 manufacturer part number; resistors and ceramic capacitors may be swapped for equivalents, chips and connectors may
-not (the last column of the parts list says which; TH = through-hole).
+not (the last column of the parts list says which).
 
 **Buy separately:** 0.96 inch SSD1306 I2C display module, momentary footswitch with JST XH lead, knob, 9-12 V
 centre-negative supply, four M3 stand-offs, die-cast enclosure (details at the end of the [parts list](#parts-list)).
@@ -205,114 +205,114 @@ Also as a spreadsheet: [VT1_BOM.xlsx](fab/assembly/VT1_BOM.xlsx?raw=true).
 <!-- PARTS:START -->
 **On the board: 106 lines, 322 parts**, all fitted by the assembly house.
 
-| # | Reference | Qty | Manufacturer | Part number | Description | Package | Mount | Substitute? |
-|--:|---|--:|---|---|---|---|---|---|
-| 1 | U1 | 1 | Diodes Inc | `AP63205WU-7` | AP63205WU - Buck regulator 5V 2A 1.1MHz TSOT-26 | TSOT-23-6 (TSOT-26) | SMD | No |
-| 2 | U2 | 1 | Diodes Inc | `AP63203WU-7` | AP63203WU - Buck regulator 3.3V 2A 1.1MHz TSOT-26 | TSOT-23-6 (TSOT-26) | SMD | No |
-| 3 | U3 | 1 | Texas Instruments | `TPS65131RGER` | TPS65131 - Split-rail converter +/-15V 2A switch VQFN-24 | VQFN-24 4 x 4 mm (RGE) | SMD | No |
-| 4 | U4 | 1 | Texas Instruments | `TPS7A4701RGWR` | TPS7A4701 (+5.0V) - LDO 1A 4uVrms, pin-programmed: 1.4V + 3.2V + 0.4V = 5.0V | VQFN-20 5 x 5 mm (RGW) | SMD | No |
-| 5 | U5 | 1 | Texas Instruments | `TPS7A4701RGWR` | TPS7A4701 (+4.0V) - LDO 1A 4uVrms, pin-programmed: 1.4V + 1.6V + 0.8V + 0.2V = 4.0V | VQFN-20 5 x 5 mm (RGW) | SMD | No |
-| 6 | U6 | 1 | Texas Instruments | `TPS7A3301RGWR` | TPS7A3301 (-5.0V) - Negative LDO 1A 16uVrms, set to -5.0V | VQFN-20 5 x 5 mm (RGW) | SMD | No |
-| 7 | U7 | 1 | Texas Instruments | `LP5907MFX-3.3/NOPB` | LP5907-3.3 - LDO 3.3V 250mA 6.5uVrms SOT-23-5 | SOT-23-5 | SMD | No |
-| 8 | U8 | 1 | Texas Instruments | `LM5001MAX/NOPB` | LM5001 - Boost/flyback regulator 75V 1A switch SOIC-8 | SOIC-8 | SMD | No |
-| 9 | U9 | 1 | Texas Instruments | `PGA2500IDBR` | PGA2500 - Digitally controlled microphone preamplifier 0/10-65dB SSOP-28 | SSOP-28 (DB) | SMD | No |
-| 10 | U10 | 1 | Texas Instruments | `OPA1632DR` | OPA1632 - Fully differential audio amplifier SOIC-8 | SOIC-8 | SMD | No |
-| 11 | U11, U14, U15, U16 | 4 | Texas Instruments | `OPA1612AIDR` | OPA1612 - Dual audio op amp 1.1nV/rtHz SOIC-8 | SOIC-8 | SMD | No |
-| 12 | U12 | 1 | Texas Instruments | `PCM4220PFBR` | PCM4220 - Audio ADC 24-bit 123dB, hardware configured, TQFP-48 | TQFP-48 7 x 7 mm | SMD | No |
-| 13 | U13 | 1 | Texas Instruments | `PCM1794ADBR` | PCM1794A - Audio DAC 24-bit current output 127dB SSOP-28 | SSOP-28 (DB) | SMD | No |
-| 14 | U17 | 1 | STMicroelectronics | `STM32H743VIT6` | STM32H743VIT6 - MCU Cortex-M7 480MHz 2MB flash LQFP-100 | LQFP-100 14 x 14 mm | SMD | No |
-| 15 | U18 | 1 | STMicroelectronics | `USBLC6-2SC6` | USBLC6-2SC6 - USB ESD protection SOT-23-6 | SOT-23-6 | SMD | No |
-| 16 | Y1 | 1 | Abracon | `ASE-12.288MHZ-LC-T` | 12.288MHz - Crystal oscillator 12.288MHz 3.3V CMOS 3.2x2.5mm | 3.2 x 2.5 mm, 4 pad | SMD | No |
-| 17 | Q1 | 1 | onsemi | `MMBTA42LT1G` | MMBTA42 - NPN 300V 500mA SOT-23 | SOT-23 | SMD | Same ratings and footprint |
-| 18 | Q2 | 1 | onsemi | `BSS123LT1G` | BSS123 - N-MOSFET 100V 170mA SOT-23 | SOT-23 | SMD | Same ratings and footprint |
-| 19 | Q3 | 1 | onsemi | `2N7002LT1G` | 2N7002 - N-MOSFET 60V 115mA SOT-23 | SOT-23 | SMD | Same ratings and footprint |
-| 20 | Q4, Q5 | 2 | Alpha & Omega | `AO3400A` | AO3400A - N-MOSFET 30V 5.7A logic level SOT-23 | SOT-23 | SMD | Same ratings and footprint |
-| 21 | D1 | 1 | Diodes Inc | `B340A-13-F` | B340A - Schottky 40V 3A SMA | SMA (DO-214AC) | SMD | Same ratings and footprint |
-| 22 | D2 | 1 | Littelfuse | `SMBJ18A` | SMBJ18A - TVS diode 18V 600W unidirectional SMB | SMB (DO-214AA) | SMD | Same ratings and footprint |
-| 23 | D3, D4, D9, D10, D11, D12 | 6 | Diodes Inc | `B140-13-F` | B140 - Schottky 40V 1A SMA | SMA (DO-214AC) | SMD | Same ratings and footprint |
-| 24 | D5 | 1 | Diodes Inc | `B1100-13-F` | B1100 - Schottky 100V 1A SMA | SMA (DO-214AC) | SMD | Same ratings and footprint |
-| 25 | D6, D8, D15, D16, D17, D18, D21, D22 | 8 | Diodes Inc | `1N4148W-7-F` | 1N4148W - Switching diode 100V 300mA SOD-123 | SOD-123 | SMD | Same ratings and footprint |
-| 26 | D7, D24 | 2 | Kingbright | `WP132XID` | Red - LED 3mm red diffused | 3 mm round, through-hole | TH | Same ratings and footprint |
-| 27 | D13, D14 | 2 | Littelfuse | `SMAJ5.0CA` | SMAJ5.0CA - TVS diode 400W bidirectional SMA | SMA (DO-214AC) | SMD | Same ratings and footprint |
-| 28 | D19, D20 | 2 | Littelfuse | `SMAJ6.5A` | SMAJ6.5A - TVS diode 400W unidirectional SMA | SMA (DO-214AC) | SMD | Same ratings and footprint |
-| 29 | D23, D26 | 2 | Kingbright | `WP132XGD` | Green - LED 3mm green diffused | 3 mm round, through-hole | TH | Same ratings and footprint |
-| 30 | D25, D27 | 2 | Kingbright | `WP132XYD` | Yellow - LED 3mm yellow diffused | 3 mm round, through-hole | TH | Same ratings and footprint |
-| 31 | K1, K2, K3 | 3 | Omron | `G6K-2P-Y DC3` | G6K-2P 3V - Signal relay DPDT 3V coil gold contacts THT | Through-hole, G6K-2P | TH | No |
-| 32 | L1, L2, L3, L4, L5 | 5 | Coilcraft | `XAL4030-472MEC` | 4u7 - Inductor 4.7uH shielded 4x4x3mm Isat 4.5A | XAL4030, 4 x 4 mm | SMD | Same ratings and footprint |
-| 33 | L6 | 1 | Bourns | `SRN6028-470M` | 47u - Inductor 47uH shielded 6x6x2.8mm Isat 1.0A | SRN6028, 6 x 6 mm | SMD | Same ratings and footprint |
-| 34 | FB1, FB2 | 2 | Murata | `BLM21PG221SN1D` | 220R@100MHz - Ferrite bead 220 Ohm at 100 MHz 0805 | 0805 | SMD | Same ratings and footprint |
-| 35 | FB3, FB4, FB5, FB6 | 4 | Murata | `BLM18PG221SN1D` | 220R@100MHz - Ferrite bead 220 Ohm at 100 MHz 0603 | 0603 | SMD | Same ratings and footprint |
-| 36 | F1 | 1 | Bourns | `MF-MSMF150/24X-2` | 1.5A PTC - Resettable fuse 1.5A hold 24V 1812 | 1812 | SMD | Same ratings and footprint |
-| 37 | C1, C3, C8 | 3 | Murata | `GRM31CR6YA106KA12L` | 10u 35V - Capacitor MLCC 10u 35V X5R 35V 10% 1206 | 1206 | SMD | Equivalent OK |
-| 38 | C2 | 1 | Panasonic | `EEE-FK1E221P` | 220u 25V - Capacitor aluminium electrolytic 220uF 25V 8x10.2mm SMD | SMD can 8 x 10.2 mm | SMD | Same ratings and footprint |
-| 39 | C4, C5, C9, C10, C13, C55, C57, C58, C60, C65, C66, C70, C71, C72, C73, C75, C77, C79, C81, C83, C84, C85, C87, C89, C90, C91, C97, C98, C101, C102, C107, C108, C115, C116, C117, C118, C119, C122, C124, C125, C128, C129, C130, C134, C135 | 45 | Murata | `GRM188R71H104KA93D` | 100n - Capacitor MLCC 100n X7R 50V 10% 0603 | 0603 | SMD | Equivalent OK |
-| 40 | C6, C7, C11, C12, C18, C21, C30, C31, C34, C35, C38, C39 | 12 | Murata | `GRM31CR61C226ME15L` | 22u - Capacitor MLCC 22u X5R 16V 20% 1206 | 1206 | SMD | Equivalent OK |
-| 41 | C14, C15, C16, C17, C19, C20, C27, C28, C32, C56, C59, C74, C76, C78, C88, C92, C109, C110 | 18 | Murata | `GRM31CR71E106KA12L` | 10u - Capacitor MLCC 10u X7R 25V 10% 1206 | 1206 | SMD | Equivalent OK |
-| 42 | C22, C23 | 2 | Murata | `GRM1885C1H100JA01D` | 10p - Capacitor MLCC 10p C0G 50V 5% 0603 | 0603 | SMD | Equivalent OK |
-| 43 | C24 | 1 | Murata | `GRM188R71C224KA01D` | 220n - Capacitor MLCC 220n X7R 16V 10% 0603 | 0603 | SMD | Equivalent OK |
-| 44 | C25 | 1 | Murata | `GRM188R71H472KA01D` | 4n7 - Capacitor MLCC 4n7 X7R 50V 10% 0603 | 0603 | SMD | Equivalent OK |
-| 45 | C26, C36, C131, C132, C133 | 5 | Murata | `GRM188R71H103KA01D` | 10n - Capacitor MLCC 10n X7R 50V 10% 0603 | 0603 | SMD | Equivalent OK |
-| 46 | C29, C33, C37, C40, C41, C43, C69, C86, C123 | 9 | Murata | `GRM188R71E105KA12D` | 1u - Capacitor MLCC 1u X7R 25V 10% 0603 | 0603 | SMD | Equivalent OK |
-| 47 | C42, C61, C62 | 3 | Murata | `GRM31MR71H105KA88L` | 1u 50V - Capacitor MLCC 1u 50V X7R 50V 10% 1206 | 1206 | SMD | Equivalent OK |
-| 48 | C44, C45 | 2 | Murata | `GRM32ER72A225KA35L` | 2u2 100V - Capacitor MLCC 2u2 100V X7R 100V 10% 1210 | 1210 | SMD | Equivalent OK |
-| 49 | C46, C103, C104, C105, C106 | 5 | Murata | `GRM1885C1H222JA01D` | 2n2 - Capacitor MLCC 2n2 C0G 50V 5% 0603 | 0603 | SMD | Equivalent OK |
-| 50 | C47, C48, C53, C54, C111, C112 | 6 | Panasonic | `EEU-FR1J470` | 47u 63V - Capacitor aluminium electrolytic 47uF 63V low impedance 6.3x11.2mm radial P2.5 (bulk, straight leads) | Radial 6.3 mm dia, 2.5 mm pitch | TH | Same ratings and footprint |
-| 51 | C49 | 1 | Murata | `GRM31CR72A105KA01L` | 1u 100V - Capacitor MLCC 1u 100V X7R 100V 10% 1206 | 1206 | SMD | Equivalent OK |
-| 52 | C50, C51, C113, C114 | 4 | Murata | `GRM1885C2A471JA01D` | 470p - Capacitor MLCC 470p C0G 100V 5% 0603 | 0603 | SMD | Equivalent OK |
-| 53 | C52 | 1 | Murata | `GRM1885C1H101JA01D` | 100p - Capacitor MLCC 100p C0G 50V 5% 0603 | 0603 | SMD | Equivalent OK |
-| 54 | C63, C64 | 2 | Murata | `GRM1885C1H102JA01D` | 1n - Capacitor MLCC 1n C0G 50V 5% 0603 | 0603 | SMD | Equivalent OK |
-| 55 | C67, C68 | 2 | Murata | `GRM1885C1H272JA01D` | 2n7 - Capacitor MLCC 2n7 C0G 50V 5% 0603 | 0603 | SMD | Equivalent OK |
-| 56 | C80, C82, C93, C94 | 4 | KEMET | `T520B107M006ATE040` | 100u 6.3V - Capacitor polymer tantalum 100uF 6.3V 40mOhm B case | EIA 3528-21 (B case) | SMD | Same ratings and footprint |
-| 57 | C95, C96, C99, C100 | 4 | Murata | `GRM1885C1H332JA01D` | 3n3 - Capacitor MLCC 3n3 C0G 50V 5% 0603 | 0603 | SMD | Equivalent OK |
-| 58 | C120, C121 | 2 | Murata | `GRM21BR61C475KA88L` | 4u7 - Capacitor MLCC 4u7 X5R 16V 10% 0805 | 0805 | SMD | Equivalent OK |
-| 59 | C126, C127 | 2 | Murata | `GRM188R61A225KE34D` | 2u2 - Capacitor MLCC 2u2 X5R 10V 10% 0603 | 0603 | SMD | Equivalent OK |
-| 60 | R1, R2, R16, R20, R21, R82, R83, R85, R87, R89 | 10 | Yageo | `RC0603FR-07100KL` | 100K - Resistor 100K 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 61 | R3, R17, R31, R32, R33, R84, R86 | 7 | Yageo | `RC0603FR-07100RL` | 100R - Resistor 100R 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 62 | R4 | 1 | Yageo | `RC0603FR-07619KL` | 619K - Resistor 619K 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 63 | R5 | 1 | Yageo | `RC0603FR-07130KL` | 130K - Resistor 130K 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 64 | R6 | 1 | Yageo | `RC0603FR-07698KL` | 698K - Resistor 698K 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 65 | R7 | 1 | Yageo | `RC0603FR-07121KL` | 121K - Resistor 121K 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 66 | R8 | 1 | Yageo | `RC0603FR-0732K4L` | 32K4 - Resistor 32K4 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 67 | R9, R15, R30, R45, R46, R47, R55, R56, R57, R77, R78, R88, R93, R94, R95, R96, R97, R98, R99, R100, R108 | 21 | Yageo | `RC0603FR-0710KL` | 10K - Resistor 10K 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 68 | R10, R26, R27 | 3 | Yageo | `RC0603FR-0710RL` | 10R - Resistor 10R 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 69 | R11 | 1 | Yageo | `RC0603FR-0752K3L` | 52K3 - Resistor 52K3 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 70 | R12 | 1 | Yageo | `RC0603FR-0754K9L` | 54K9 - Resistor 54K9 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 71 | R13 | 1 | Yageo | `RC0603FR-071K43L` | 1K43 - Resistor 1K43 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 72 | R14 | 1 | Yageo | `RC0603FR-0773K2L` | 73K2 - Resistor 73K2 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 73 | R18 | 1 | Yageo | `RC1206FR-072K2L` | 2K2 - Resistor 2K2 1% 1206 thick film | 1206 | SMD | Equivalent OK |
-| 74 | R19 | 1 | Yageo | `RC1206FR-07100RL` | 100R - Resistor 100R 1% 1206 thick film | 1206 | SMD | Equivalent OK |
-| 75 | R22 | 1 | Yageo | `RC1206FR-0722KL` | 22K - Resistor 22K 1% 1206 thick film | 1206 | SMD | Equivalent OK |
-| 76 | R23, R24 | 2 | Yageo | `RT1206BRD076K81L` | 6K81 - Resistor 6K81 0.1% 1206 thin film 25ppm | 1206 | SMD | Equivalent OK |
-| 77 | R25 | 1 | Yageo | `RC0603FR-074K99L` | 4K99 - Resistor 4K99 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 78 | R28, R29 | 2 | Vishay | `MMB02070C1009FB200` | 10R - Resistor 10R 1% MELF 0207 1W pulse-proof thin film | MELF 0207 | SMD | Same ratings and footprint |
-| 79 | R34, R43 | 2 | Yageo | `RC0603FR-071KL` | 1K - Resistor 1K 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 80 | R35, R36 | 2 | Yageo | `RT0603BRD07560RL` | 560R - Resistor 560R 0.1% 0603 thin film 25ppm | 0603 | SMD | Equivalent OK |
-| 81 | R37, R38 | 2 | Yageo | `RT0603BRD07270RL` | 270R - Resistor 270R 0.1% 0603 thin film 25ppm | 0603 | SMD | Equivalent OK |
-| 82 | R39, R40, R41, R42 | 4 | Yageo | `RC0603FR-0740R2L` | 40R2 - Resistor 40R2 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 83 | R44, R75, R76 | 3 | Yageo | `RC0603FR-0747RL` | 47R - Resistor 47R 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 84 | R48, R49, R50, R51, R52, R53, R58 | 7 | Yageo | `RC0603FR-0733RL` | 33R - Resistor 33R 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 85 | R54 | 1 | Yageo | `RT0603BRD0710KL` | 10K - Resistor 10K 0.1% 0603 thin film 25ppm | 0603 | SMD | Equivalent OK |
-| 86 | R59, R60, R61, R62 | 4 | Yageo | `RT0603BRD07330RL` | 330R - Resistor 330R 0.1% 0603 thin film 25ppm | 0603 | SMD | Equivalent OK |
-| 87 | R63, R64, R66, R67, R69, R70, R72, R73 | 8 | Yageo | `RT0603BRD071K5L` | 1K5 - Resistor 1K5 0.1% 0603 thin film 25ppm | 0603 | SMD | Equivalent OK |
-| 88 | R65, R68, R71, R74 | 4 | Yageo | `RT0603BRD071KL` | 1K - Resistor 1K 0.1% 0603 thin film 25ppm | 0603 | SMD | Equivalent OK |
-| 89 | R79, R80 | 2 | Yageo | `RC0603FR-071K2L` | 1K2 - Resistor 1K2 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 90 | R81 | 1 | Yageo | `RC0603FR-0782RL` | 82R - Resistor 82R 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 91 | R90 | 1 | Yageo | `RC0603FR-0715KL` | 15K - Resistor 15K 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 92 | R91, R92 | 2 | Yageo | `RC0603FR-072K2L` | 2K2 - Resistor 2K2 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 93 | R101, R102, R103, R104, R105 | 5 | Yageo | `RC0603FR-07180RL` | 180R - Resistor 180R 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 94 | R106, R107 | 2 | Yageo | `RC0603FR-075K1L` | 5K1 - Resistor 5K1 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 95 | R109 | 1 | Yageo | `RC0603FR-0720KL` | 20K - Resistor 20K 1% 0603 thick film | 0603 | SMD | Equivalent OK |
-| 96 | J1 | 1 | CUI Devices | `PJ-102AH` | DC 9-12V - DC barrel jack 2.1x5.5mm horizontal THT (centre NEGATIVE, sleeve positive) | Through-hole, right angle | TH | No. Centre pin negative |
-| 97 | J2 | 1 | Neutrik | `NC3FAAH` | MIC IN - XLR female 3-pole horizontal PCB | Through-hole, right angle | TH | No |
-| 98 | J3 | 1 | Neutrik | `NC3MAAH` | MIC/LINE OUT - XLR male 3-pole horizontal PCB | Through-hole, right angle | TH | No |
-| 99 | J4 | 1 | Sullins | `PPTC041LFBN-RC` | OLED - Socket 1x4 2.54mm for 0.96in SSD1306 I2C OLED module (pin order GND, VCC, SCL, SDA) | Through-hole, 2.54 mm | TH | No |
-| 100 | J5 | 1 | JST | `B2B-XH-A(LF)(SN)` | FOOTSWITCH - Header 2-pin 2.5mm for momentary footswitch | Through-hole, 2.5 mm | TH | No |
-| 101 | J6 | 1 | GCT | `USB4105-GF-A` | USB-C - USB Type-C receptacle USB 2.0 16-pin top mount | SMD, top mount | SMD | No |
-| 102 | J7 | 1 | Samtec | `FTSH-105-01-L-DV-K` | SWD - Cortex debug header 2x5 1.27mm SMD | SMD, 1.27 mm | SMD | No |
-| 103 | J8 | 1 | Sullins | `PREC004SAAN-RC` | UART - Header 1x4 2.54mm, debug UART / MIDI expansion | Through-hole, 2.54 mm | TH | No |
-| 104 | SW1 | 1 | Alps Alpine | `EC11E15244G1` | ENCODER - Rotary encoder 30 detents 15 pulses with push switch, 20mm shaft | Through-hole, vertical | TH | No |
-| 105 | SW2 | 1 | E-Switch | `TL3342F160QG` | RESET - Tactile switch SMD 5.2x5.2mm 160gf | SMD 5.2 x 5.2 mm | SMD | No |
-| 106 | SW3 | 1 | E-Switch | `TL3342F160QG` | BOOT - Tactile switch SMD 5.2x5.2mm 160gf | SMD 5.2 x 5.2 mm | SMD | No |
+| # | Reference | Qty | Maker and part number | Description | Package | Substitute? |
+|--:|---|--:|---|---|---|---|
+| 1 | U1 | 1 | Diodes Inc<br>`AP63205WU-7` | AP63205WU - Buck regulator 5V 2A 1.1MHz TSOT-26 | TSOT-23-6 (TSOT-26)<br>surface-mount | No |
+| 2 | U2 | 1 | Diodes Inc<br>`AP63203WU-7` | AP63203WU - Buck regulator 3.3V 2A 1.1MHz TSOT-26 | TSOT-23-6 (TSOT-26)<br>surface-mount | No |
+| 3 | U3 | 1 | Texas Instruments<br>`TPS65131RGER` | TPS65131 - Split-rail converter +/-15V 2A switch VQFN-24 | VQFN-24 4 x 4 mm (RGE)<br>surface-mount | No |
+| 4 | U4 | 1 | Texas Instruments<br>`TPS7A4701RGWR` | TPS7A4701 (+5.0V) - LDO 1A 4uVrms, pin-programmed: 1.4V + 3.2V + 0.4V = 5.0V | VQFN-20 5 x 5 mm (RGW)<br>surface-mount | No |
+| 5 | U5 | 1 | Texas Instruments<br>`TPS7A4701RGWR` | TPS7A4701 (+4.0V) - LDO 1A 4uVrms, pin-programmed: 1.4V + 1.6V + 0.8V + 0.2V = 4.0V | VQFN-20 5 x 5 mm (RGW)<br>surface-mount | No |
+| 6 | U6 | 1 | Texas Instruments<br>`TPS7A3301RGWR` | TPS7A3301 (-5.0V) - Negative LDO 1A 16uVrms, set to -5.0V | VQFN-20 5 x 5 mm (RGW)<br>surface-mount | No |
+| 7 | U7 | 1 | Texas Instruments<br>`LP5907MFX-3.3/NOPB` | LP5907-3.3 - LDO 3.3V 250mA 6.5uVrms SOT-23-5 | SOT-23-5<br>surface-mount | No |
+| 8 | U8 | 1 | Texas Instruments<br>`LM5001MAX/NOPB` | LM5001 - Boost/flyback regulator 75V 1A switch SOIC-8 | SOIC-8<br>surface-mount | No |
+| 9 | U9 | 1 | Texas Instruments<br>`PGA2500IDBR` | PGA2500 - Digitally controlled microphone preamplifier 0/10-65dB SSOP-28 | SSOP-28 (DB)<br>surface-mount | No |
+| 10 | U10 | 1 | Texas Instruments<br>`OPA1632DR` | OPA1632 - Fully differential audio amplifier SOIC-8 | SOIC-8<br>surface-mount | No |
+| 11 | U11, U14, U15, U16 | 4 | Texas Instruments<br>`OPA1612AIDR` | OPA1612 - Dual audio op amp 1.1nV/rtHz SOIC-8 | SOIC-8<br>surface-mount | No |
+| 12 | U12 | 1 | Texas Instruments<br>`PCM4220PFBR` | PCM4220 - Audio ADC 24-bit 123dB, hardware configured, TQFP-48 | TQFP-48 7 x 7 mm<br>surface-mount | No |
+| 13 | U13 | 1 | Texas Instruments<br>`PCM1794ADBR` | PCM1794A - Audio DAC 24-bit current output 127dB SSOP-28 | SSOP-28 (DB)<br>surface-mount | No |
+| 14 | U17 | 1 | STMicroelectronics<br>`STM32H743VIT6` | STM32H743VIT6 - MCU Cortex-M7 480MHz 2MB flash LQFP-100 | LQFP-100 14 x 14 mm<br>surface-mount | No |
+| 15 | U18 | 1 | STMicroelectronics<br>`USBLC6-2SC6` | USBLC6-2SC6 - USB ESD protection SOT-23-6 | SOT-23-6<br>surface-mount | No |
+| 16 | Y1 | 1 | Abracon<br>`ASE-12.288MHZ-LC-T` | 12.288MHz - Crystal oscillator 12.288MHz 3.3V CMOS 3.2x2.5mm | 3.2 x 2.5 mm, 4 pad<br>surface-mount | No |
+| 17 | Q1 | 1 | onsemi<br>`MMBTA42LT1G` | MMBTA42 - NPN 300V 500mA SOT-23 | SOT-23<br>surface-mount | Same ratings and footprint |
+| 18 | Q2 | 1 | onsemi<br>`BSS123LT1G` | BSS123 - N-MOSFET 100V 170mA SOT-23 | SOT-23<br>surface-mount | Same ratings and footprint |
+| 19 | Q3 | 1 | onsemi<br>`2N7002LT1G` | 2N7002 - N-MOSFET 60V 115mA SOT-23 | SOT-23<br>surface-mount | Same ratings and footprint |
+| 20 | Q4, Q5 | 2 | Alpha & Omega<br>`AO3400A` | AO3400A - N-MOSFET 30V 5.7A logic level SOT-23 | SOT-23<br>surface-mount | Same ratings and footprint |
+| 21 | D1 | 1 | Diodes Inc<br>`B340A-13-F` | B340A - Schottky 40V 3A SMA | SMA (DO-214AC)<br>surface-mount | Same ratings and footprint |
+| 22 | D2 | 1 | Littelfuse<br>`SMBJ18A` | SMBJ18A - TVS diode 18V 600W unidirectional SMB | SMB (DO-214AA)<br>surface-mount | Same ratings and footprint |
+| 23 | D3, D4, D9, D10, D11, D12 | 6 | Diodes Inc<br>`B140-13-F` | B140 - Schottky 40V 1A SMA | SMA (DO-214AC)<br>surface-mount | Same ratings and footprint |
+| 24 | D5 | 1 | Diodes Inc<br>`B1100-13-F` | B1100 - Schottky 100V 1A SMA | SMA (DO-214AC)<br>surface-mount | Same ratings and footprint |
+| 25 | D6, D8, D15, D16, D17, D18, D21, D22 | 8 | Diodes Inc<br>`1N4148W-7-F` | 1N4148W - Switching diode 100V 300mA SOD-123 | SOD-123<br>surface-mount | Same ratings and footprint |
+| 26 | D7, D24 | 2 | Kingbright<br>`WP132XID` | Red - LED 3mm red diffused | 3 mm round, through-hole<br>through-hole | Same ratings and footprint |
+| 27 | D13, D14 | 2 | Littelfuse<br>`SMAJ5.0CA` | SMAJ5.0CA - TVS diode 400W bidirectional SMA | SMA (DO-214AC)<br>surface-mount | Same ratings and footprint |
+| 28 | D19, D20 | 2 | Littelfuse<br>`SMAJ6.5A` | SMAJ6.5A - TVS diode 400W unidirectional SMA | SMA (DO-214AC)<br>surface-mount | Same ratings and footprint |
+| 29 | D23, D26 | 2 | Kingbright<br>`WP132XGD` | Green - LED 3mm green diffused | 3 mm round, through-hole<br>through-hole | Same ratings and footprint |
+| 30 | D25, D27 | 2 | Kingbright<br>`WP132XYD` | Yellow - LED 3mm yellow diffused | 3 mm round, through-hole<br>through-hole | Same ratings and footprint |
+| 31 | K1, K2, K3 | 3 | Omron<br>`G6K-2P-Y DC3` | G6K-2P 3V - Signal relay DPDT 3V coil gold contacts THT | Through-hole, G6K-2P<br>through-hole | No |
+| 32 | L1, L2, L3, L4, L5 | 5 | Coilcraft<br>`XAL4030-472MEC` | 4u7 - Inductor 4.7uH shielded 4x4x3mm Isat 4.5A | XAL4030, 4 x 4 mm<br>surface-mount | Same ratings and footprint |
+| 33 | L6 | 1 | Bourns<br>`SRN6028-470M` | 47u - Inductor 47uH shielded 6x6x2.8mm Isat 1.0A | SRN6028, 6 x 6 mm<br>surface-mount | Same ratings and footprint |
+| 34 | FB1, FB2 | 2 | Murata<br>`BLM21PG221SN1D` | 220R@100MHz - Ferrite bead 220 Ohm at 100 MHz 0805 | 0805<br>surface-mount | Same ratings and footprint |
+| 35 | FB3, FB4, FB5, FB6 | 4 | Murata<br>`BLM18PG221SN1D` | 220R@100MHz - Ferrite bead 220 Ohm at 100 MHz 0603 | 0603<br>surface-mount | Same ratings and footprint |
+| 36 | F1 | 1 | Bourns<br>`MF-MSMF150/24X-2` | 1.5A PTC - Resettable fuse 1.5A hold 24V 1812 | 1812<br>surface-mount | Same ratings and footprint |
+| 37 | C1, C3, C8 | 3 | Murata<br>`GRM31CR6YA106KA12L` | 10u 35V - Capacitor MLCC 10u 35V X5R 35V 10% 1206 | 1206<br>surface-mount | Equivalent OK |
+| 38 | C2 | 1 | Panasonic<br>`EEE-FK1E221P` | 220u 25V - Capacitor aluminium electrolytic 220uF 25V 8x10.2mm SMD | SMD can 8 x 10.2 mm<br>surface-mount | Same ratings and footprint |
+| 39 | C4, C5, C9, C10, C13, C55, C57, C58, C60, C65, C66, C70, C71, C72, C73, C75, C77, C79, C81, C83, C84, C85, C87, C89, C90, C91, C97, C98, C101, C102, C107, C108, C115, C116, C117, C118, C119, C122, C124, C125, C128, C129, C130, C134, C135 | 45 | Murata<br>`GRM188R71H104KA93D` | 100n - Capacitor MLCC 100n X7R 50V 10% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 40 | C6, C7, C11, C12, C18, C21, C30, C31, C34, C35, C38, C39 | 12 | Murata<br>`GRM31CR61C226ME15L` | 22u - Capacitor MLCC 22u X5R 16V 20% 1206 | 1206<br>surface-mount | Equivalent OK |
+| 41 | C14, C15, C16, C17, C19, C20, C27, C28, C32, C56, C59, C74, C76, C78, C88, C92, C109, C110 | 18 | Murata<br>`GRM31CR71E106KA12L` | 10u - Capacitor MLCC 10u X7R 25V 10% 1206 | 1206<br>surface-mount | Equivalent OK |
+| 42 | C22, C23 | 2 | Murata<br>`GRM1885C1H100JA01D` | 10p - Capacitor MLCC 10p C0G 50V 5% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 43 | C24 | 1 | Murata<br>`GRM188R71C224KA01D` | 220n - Capacitor MLCC 220n X7R 16V 10% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 44 | C25 | 1 | Murata<br>`GRM188R71H472KA01D` | 4n7 - Capacitor MLCC 4n7 X7R 50V 10% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 45 | C26, C36, C131, C132, C133 | 5 | Murata<br>`GRM188R71H103KA01D` | 10n - Capacitor MLCC 10n X7R 50V 10% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 46 | C29, C33, C37, C40, C41, C43, C69, C86, C123 | 9 | Murata<br>`GRM188R71E105KA12D` | 1u - Capacitor MLCC 1u X7R 25V 10% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 47 | C42, C61, C62 | 3 | Murata<br>`GRM31MR71H105KA88L` | 1u 50V - Capacitor MLCC 1u 50V X7R 50V 10% 1206 | 1206<br>surface-mount | Equivalent OK |
+| 48 | C44, C45 | 2 | Murata<br>`GRM32ER72A225KA35L` | 2u2 100V - Capacitor MLCC 2u2 100V X7R 100V 10% 1210 | 1210<br>surface-mount | Equivalent OK |
+| 49 | C46, C103, C104, C105, C106 | 5 | Murata<br>`GRM1885C1H222JA01D` | 2n2 - Capacitor MLCC 2n2 C0G 50V 5% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 50 | C47, C48, C53, C54, C111, C112 | 6 | Panasonic<br>`EEU-FR1J470` | 47u 63V - Capacitor aluminium electrolytic 47uF 63V low impedance 6.3x11.2mm radial P2.5 (bulk, straight leads) | Radial 6.3 mm dia, 2.5 mm pitch<br>through-hole | Same ratings and footprint |
+| 51 | C49 | 1 | Murata<br>`GRM31CR72A105KA01L` | 1u 100V - Capacitor MLCC 1u 100V X7R 100V 10% 1206 | 1206<br>surface-mount | Equivalent OK |
+| 52 | C50, C51, C113, C114 | 4 | Murata<br>`GRM1885C2A471JA01D` | 470p - Capacitor MLCC 470p C0G 100V 5% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 53 | C52 | 1 | Murata<br>`GRM1885C1H101JA01D` | 100p - Capacitor MLCC 100p C0G 50V 5% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 54 | C63, C64 | 2 | Murata<br>`GRM1885C1H102JA01D` | 1n - Capacitor MLCC 1n C0G 50V 5% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 55 | C67, C68 | 2 | Murata<br>`GRM1885C1H272JA01D` | 2n7 - Capacitor MLCC 2n7 C0G 50V 5% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 56 | C80, C82, C93, C94 | 4 | KEMET<br>`T520B107M006ATE040` | 100u 6.3V - Capacitor polymer tantalum 100uF 6.3V 40mOhm B case | EIA 3528-21 (B case)<br>surface-mount | Same ratings and footprint |
+| 57 | C95, C96, C99, C100 | 4 | Murata<br>`GRM1885C1H332JA01D` | 3n3 - Capacitor MLCC 3n3 C0G 50V 5% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 58 | C120, C121 | 2 | Murata<br>`GRM21BR61C475KA88L` | 4u7 - Capacitor MLCC 4u7 X5R 16V 10% 0805 | 0805<br>surface-mount | Equivalent OK |
+| 59 | C126, C127 | 2 | Murata<br>`GRM188R61A225KE34D` | 2u2 - Capacitor MLCC 2u2 X5R 10V 10% 0603 | 0603<br>surface-mount | Equivalent OK |
+| 60 | R1, R2, R16, R20, R21, R82, R83, R85, R87, R89 | 10 | Yageo<br>`RC0603FR-07100KL` | 100K - Resistor 100K 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 61 | R3, R17, R31, R32, R33, R84, R86 | 7 | Yageo<br>`RC0603FR-07100RL` | 100R - Resistor 100R 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 62 | R4 | 1 | Yageo<br>`RC0603FR-07619KL` | 619K - Resistor 619K 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 63 | R5 | 1 | Yageo<br>`RC0603FR-07130KL` | 130K - Resistor 130K 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 64 | R6 | 1 | Yageo<br>`RC0603FR-07698KL` | 698K - Resistor 698K 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 65 | R7 | 1 | Yageo<br>`RC0603FR-07121KL` | 121K - Resistor 121K 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 66 | R8 | 1 | Yageo<br>`RC0603FR-0732K4L` | 32K4 - Resistor 32K4 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 67 | R9, R15, R30, R45, R46, R47, R55, R56, R57, R77, R78, R88, R93, R94, R95, R96, R97, R98, R99, R100, R108 | 21 | Yageo<br>`RC0603FR-0710KL` | 10K - Resistor 10K 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 68 | R10, R26, R27 | 3 | Yageo<br>`RC0603FR-0710RL` | 10R - Resistor 10R 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 69 | R11 | 1 | Yageo<br>`RC0603FR-0752K3L` | 52K3 - Resistor 52K3 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 70 | R12 | 1 | Yageo<br>`RC0603FR-0754K9L` | 54K9 - Resistor 54K9 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 71 | R13 | 1 | Yageo<br>`RC0603FR-071K43L` | 1K43 - Resistor 1K43 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 72 | R14 | 1 | Yageo<br>`RC0603FR-0773K2L` | 73K2 - Resistor 73K2 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 73 | R18 | 1 | Yageo<br>`RC1206FR-072K2L` | 2K2 - Resistor 2K2 1% 1206 thick film | 1206<br>surface-mount | Equivalent OK |
+| 74 | R19 | 1 | Yageo<br>`RC1206FR-07100RL` | 100R - Resistor 100R 1% 1206 thick film | 1206<br>surface-mount | Equivalent OK |
+| 75 | R22 | 1 | Yageo<br>`RC1206FR-0722KL` | 22K - Resistor 22K 1% 1206 thick film | 1206<br>surface-mount | Equivalent OK |
+| 76 | R23, R24 | 2 | Yageo<br>`RT1206BRD076K81L` | 6K81 - Resistor 6K81 0.1% 1206 thin film 25ppm | 1206<br>surface-mount | Equivalent OK |
+| 77 | R25 | 1 | Yageo<br>`RC0603FR-074K99L` | 4K99 - Resistor 4K99 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 78 | R28, R29 | 2 | Vishay<br>`MMB02070C1009FB200` | 10R - Resistor 10R 1% MELF 0207 1W pulse-proof thin film | MELF 0207<br>surface-mount | Same ratings and footprint |
+| 79 | R34, R43 | 2 | Yageo<br>`RC0603FR-071KL` | 1K - Resistor 1K 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 80 | R35, R36 | 2 | Yageo<br>`RT0603BRD07560RL` | 560R - Resistor 560R 0.1% 0603 thin film 25ppm | 0603<br>surface-mount | Equivalent OK |
+| 81 | R37, R38 | 2 | Yageo<br>`RT0603BRD07270RL` | 270R - Resistor 270R 0.1% 0603 thin film 25ppm | 0603<br>surface-mount | Equivalent OK |
+| 82 | R39, R40, R41, R42 | 4 | Yageo<br>`RC0603FR-0740R2L` | 40R2 - Resistor 40R2 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 83 | R44, R75, R76 | 3 | Yageo<br>`RC0603FR-0747RL` | 47R - Resistor 47R 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 84 | R48, R49, R50, R51, R52, R53, R58 | 7 | Yageo<br>`RC0603FR-0733RL` | 33R - Resistor 33R 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 85 | R54 | 1 | Yageo<br>`RT0603BRD0710KL` | 10K - Resistor 10K 0.1% 0603 thin film 25ppm | 0603<br>surface-mount | Equivalent OK |
+| 86 | R59, R60, R61, R62 | 4 | Yageo<br>`RT0603BRD07330RL` | 330R - Resistor 330R 0.1% 0603 thin film 25ppm | 0603<br>surface-mount | Equivalent OK |
+| 87 | R63, R64, R66, R67, R69, R70, R72, R73 | 8 | Yageo<br>`RT0603BRD071K5L` | 1K5 - Resistor 1K5 0.1% 0603 thin film 25ppm | 0603<br>surface-mount | Equivalent OK |
+| 88 | R65, R68, R71, R74 | 4 | Yageo<br>`RT0603BRD071KL` | 1K - Resistor 1K 0.1% 0603 thin film 25ppm | 0603<br>surface-mount | Equivalent OK |
+| 89 | R79, R80 | 2 | Yageo<br>`RC0603FR-071K2L` | 1K2 - Resistor 1K2 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 90 | R81 | 1 | Yageo<br>`RC0603FR-0782RL` | 82R - Resistor 82R 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 91 | R90 | 1 | Yageo<br>`RC0603FR-0715KL` | 15K - Resistor 15K 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 92 | R91, R92 | 2 | Yageo<br>`RC0603FR-072K2L` | 2K2 - Resistor 2K2 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 93 | R101, R102, R103, R104, R105 | 5 | Yageo<br>`RC0603FR-07180RL` | 180R - Resistor 180R 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 94 | R106, R107 | 2 | Yageo<br>`RC0603FR-075K1L` | 5K1 - Resistor 5K1 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 95 | R109 | 1 | Yageo<br>`RC0603FR-0720KL` | 20K - Resistor 20K 1% 0603 thick film | 0603<br>surface-mount | Equivalent OK |
+| 96 | J1 | 1 | CUI Devices<br>`PJ-102AH` | DC 9-12V - DC barrel jack 2.1x5.5mm horizontal THT (centre NEGATIVE, sleeve positive) | Through-hole, right angle<br>through-hole | No. Centre pin negative |
+| 97 | J2 | 1 | Neutrik<br>`NC3FAAH` | MIC IN - XLR female 3-pole horizontal PCB | Through-hole, right angle<br>through-hole | No |
+| 98 | J3 | 1 | Neutrik<br>`NC3MAAH` | MIC/LINE OUT - XLR male 3-pole horizontal PCB | Through-hole, right angle<br>through-hole | No |
+| 99 | J4 | 1 | Sullins<br>`PPTC041LFBN-RC` | OLED - Socket 1x4 2.54mm for 0.96in SSD1306 I2C OLED module (pin order GND, VCC, SCL, SDA) | Through-hole, 2.54 mm<br>through-hole | No |
+| 100 | J5 | 1 | JST<br>`B2B-XH-A(LF)(SN)` | FOOTSWITCH - Header 2-pin 2.5mm for momentary footswitch | Through-hole, 2.5 mm<br>through-hole | No |
+| 101 | J6 | 1 | GCT<br>`USB4105-GF-A` | USB-C - USB Type-C receptacle USB 2.0 16-pin top mount | SMD, top mount<br>surface-mount | No |
+| 102 | J7 | 1 | Samtec<br>`FTSH-105-01-L-DV-K` | SWD - Cortex debug header 2x5 1.27mm SMD | SMD, 1.27 mm<br>surface-mount | No |
+| 103 | J8 | 1 | Sullins<br>`PREC004SAAN-RC` | UART - Header 1x4 2.54mm, debug UART / MIDI expansion | Through-hole, 2.54 mm<br>through-hole | No |
+| 104 | SW1 | 1 | Alps Alpine<br>`EC11E15244G1` | ENCODER - Rotary encoder 30 detents 15 pulses with push switch, 20mm shaft | Through-hole, vertical<br>through-hole | No |
+| 105 | SW2 | 1 | E-Switch<br>`TL3342F160QG` | RESET - Tactile switch SMD 5.2x5.2mm 160gf | SMD 5.2 x 5.2 mm<br>surface-mount | No |
+| 106 | SW3 | 1 | E-Switch<br>`TL3342F160QG` | BOOT - Tactile switch SMD 5.2x5.2mm 160gf | SMD 5.2 x 5.2 mm<br>surface-mount | No |
 
 **Bought separately: 7 items**, not fitted by the assembly house.
 

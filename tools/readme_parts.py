@@ -19,16 +19,16 @@ def cell(text):
 bom = rows("VT1_BOM.csv")[1:]
 off = rows("VT1_offboard_parts.csv")[1:]
 out = ["**On the board: %d lines, %d parts**, all fitted by the assembly house.\n" % (len(bom), sum(int(r[2]) for r in bom)),
-       "| # | Reference | Qty | Manufacturer | Part number | Description | Package | Mount | Substitute? |",
-       "|--:|---|--:|---|---|---|---|---|---|"]
+       "| # | Reference | Qty | Maker and part number | Description | Package | Substitute? |",
+       "|--:|---|--:|---|---|---|---|"]
 short = {"Equivalent of the same value, tolerance, rating, dielectric and size is acceptable": "Equivalent OK",
          "Substitute only with the same ratings and footprint": "Same ratings and footprint",
          "No substitution without approval": "No",
          "No substitution without approval. Supply polarity: centre pin negative": "No. Centre pin negative"}
 for r in bom:
-    out.append("| %s | %s | %s | %s | `%s` | %s | %s | %s | %s |" % (
-        r[0], cell(r[1].replace(",", ", ")), r[2], cell(r[3]), cell(r[4]), cell(r[5]), cell(r[6]), {"Thru-Hole": "TH"}.get(r[7], cell(r[7])),
-        short.get(r[8], cell(r[8]))))
+    out.append("| %s | %s | %s | %s<br>`%s` | %s | %s<br>%s | %s |" % (
+        r[0], cell(r[1].replace(",", ", ")), r[2], cell(r[3]), cell(r[4]), cell(r[5]), cell(r[6]),
+        {"Thru-Hole": "through-hole", "SMD": "surface-mount"}.get(r[7], cell(r[7])), short.get(r[8], cell(r[8]))))
 out += ["", "**Bought separately: %d items**, not fitted by the assembly house.\n" % len(off),
         "| Item | Qty | Notes |", "|---|--:|---|"]
 for r in off:
