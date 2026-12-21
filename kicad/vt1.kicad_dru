@@ -1,0 +1,4 @@
+(version 1)
+(rule "usb-c shell pegs"
+  (condition "A.memberOfFootprint('J6') && B.memberOfFootprint('J6')")
+  (constraint hole_clearance (min 0.15mm)))

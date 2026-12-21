@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "vtp")(type "KiCad")(uri "${KIPRJMOD}/vtp.kicad_sym")(options "")(descr "VT-1 project symbols"))
+)

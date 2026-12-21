@@ -1,0 +1,8 @@
+﻿Item,Qty,Notes
+"OLED display module 0.96 in, 128 x 64, SSD1306, I2C, 3.3 V, 4-pin header",1,"Pin order must be GND, VCC, SCL, SDA (left to right, seen from the front). Some modules swap GND and VCC: check before fitting. Plugs into J4."
+"Footswitch, momentary, normally open, soft-touch, panel mount",1,Wired to J5 with the JST lead below. Latching switches will not work.
+JST XH housing XHP-2 with two SXH-001T-P0.6 crimp contacts and 150 mm of 24 AWG wire,1,Footswitch lead for J5.
+Knob for 6 mm D-shaft,1,Fits encoder SW1.
+"Power supply 9 to 12 V DC, 1 A or more, 2.1 x 5.5 mm plug, centre NEGATIVE, regulated, isolated output",1,The pedal draws about 5 W. A reversed (centre positive) supply does no harm: the pedal simply stays off.
+"Stand-off M3 x 10 mm, with M3 screws",4,Board mounting holes H1 to H4 are 3.2 mm and tied to ground.
+"Die-cast aluminium enclosure, inside at least 160 x 110 mm",1,"Check connector, display, encoder and LED openings against docs/VT1_board.step before drilling."

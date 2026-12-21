@@ -1,0 +1,438 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "9f42645e-701b-5e74-9bf3-d5952f7ea067")
+	(paper "A4")
+	(title_block
+		(title "VT-1 vocal pitch corrector pedal")
+		(date "2026-12-20")
+		(rev "A")
+	)
+	(lib_symbols)
+	(text ""
+		(exclude_from_sim no)
+		(at 25.4 146.05 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "02e6d77b-b2ee-5e98-ab56-da4c411ca6a4")
+	)
+	(text ""
+		(exclude_from_sim no)
+		(at 25.4 184.15 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "0f4c5c03-c596-5ecb-8ef4-5bbe33a921af")
+	)
+	(text "  -> four OPA1612 current-to-voltage stages -> OPA1612 summing stage -> output clamp -> mic/line level relay K2"
+		(exclude_from_sim no)
+		(at 25.4 161.29 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "3e103767-c733-5d58-975d-7a6ca3343d3c")
+	)
+	(text "With power removed the relays connect XLR in straight to XLR out (true bypass)."
+		(exclude_from_sim no)
+		(at 25.4 172.72 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "499272c1-4535-5cd8-8b10-f4c573372699")
+	)
+	(text "Supply: 9-12 V DC, centre NEGATIVE, 1 A."
+		(exclude_from_sim no)
+		(at 25.4 180.34 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "60142c34-959c-51e9-8274-23122c5c627b")
+	)
+	(text "  -> PGA2500 preamp (gain set by the processor) -> OPA1632 differential driver -> PCM4220 A/D converter (both channels in parallel)"
+		(exclude_from_sim no)
+		(at 25.4 153.67 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "76af6b39-a430-50c2-9aaa-2038c59dafe0")
+	)
+	(text ""
+		(exclude_from_sim no)
+		(at 25.4 168.91 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "80e6e64e-adee-51d4-9dc9-396333828fbd")
+	)
+	(text "  -> I2S -> STM32H743 (pitch detection and correction) -> I2S -> PCM1794A D/A converter"
+		(exclude_from_sim no)
+		(at 25.4 157.48 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "8634e402-838f-5d08-ad65-bce0daf339cd")
+	)
+	(text "Signal path:  XLR in -> bypass relay K1 -> 48 V phantom feed -> blocking capacitors -> two-stage input protection"
+		(exclude_from_sim no)
+		(at 25.4 149.86 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "b708fd30-08c3-5151-a74c-455d72913690")
+	)
+	(text "Every net is joined by name: a label with the same text is the same wire on every sheet."
+		(exclude_from_sim no)
+		(at 25.4 187.96 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba981339-4c44-558e-86d6-13d60db8bbff")
+	)
+	(text "  -> DC blocking capacitors -> bypass relay K3 -> XLR out."
+		(exclude_from_sim no)
+		(at 25.4 165.1 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "d2333a88-0c67-5eac-9aec-6ca20741ee81")
+	)
+	(text "VT-1  vocal pitch corrector pedal"
+		(exclude_from_sim no)
+		(at 25.4 142.24 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "da528763-6465-5177-88dd-9471ecd1d6e2")
+	)
+	(text "One 12.288 MHz oscillator clocks the A/D converter, the D/A converter and the processor."
+		(exclude_from_sim no)
+		(at 25.4 176.53 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "e3920d20-a167-5830-bbc7-535925a2b501")
+	)
+	(sheet
+		(at 101.6 91.44)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2e47ec9e-3c0e-53de-bfde-89397f38493e")
+		(property "Sheetname" "Processor, controls, USB"
+			(at 101.6 90.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 101.6 112.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "vt1"
+				(path "/9f42645e-701b-5e74-9bf3-d5952f7ea067"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 177.8 91.44)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7a48b498-d1fa-5d01-badd-7b693a48635f")
+		(property "Sheetname" "Test points and mounting"
+			(at 177.8 90.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mech.kicad_sch"
+			(at 177.8 112.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "vt1"
+				(path "/9f42645e-701b-5e74-9bf3-d5952f7ea067"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 91.44)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "86df10b7-1905-5baf-909e-805383d37460")
+		(property "Sheetname" "D/A converter and balanced output"
+			(at 25.4 90.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "dac.kicad_sch"
+			(at 25.4 112.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "vt1"
+				(path "/9f42645e-701b-5e74-9bf3-d5952f7ea067"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 101.6 50.8)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b42e357e-ddb5-5740-932b-3a2c72411640")
+		(property "Sheetname" "Microphone input and preamplifier"
+			(at 101.6 50 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "preamp.kicad_sch"
+			(at 101.6 72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "vt1"
+				(path "/9f42645e-701b-5e74-9bf3-d5952f7ea067"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 50.8)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c021264c-d5fb-500d-ac94-18395562dc0a")
+		(property "Sheetname" "Power supplies"
+			(at 25.4 50 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 25.4 72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "vt1"
+				(path "/9f42645e-701b-5e74-9bf3-d5952f7ea067"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 177.8 50.8)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d969ada4-d9d5-5001-9614-cc4475f3f1c1")
+		(property "Sheetname" "A/D converter and audio clock"
+			(at 177.8 50 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.5 1.5)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "adc.kicad_sch"
+			(at 177.8 72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "vt1"
+				(path "/9f42645e-701b-5e74-9bf3-d5952f7ea067"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

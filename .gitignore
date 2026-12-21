@@ -1,0 +1,12 @@
+# intermediate build output
+build/
+firmware/build/
+__pycache__/
+*.pyc
+# KiCad local settings and backups
+*.kicad_prl
+*-backups/
+*.lck
+# third-party files that are not ours to redistribute (see README: datasheets, Freerouting)
+datasheets/
+tools/freerouting/
