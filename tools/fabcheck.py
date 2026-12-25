@@ -1,5 +1,5 @@
 """Sanity checks on the exported fabrication files."""
-import csv, glob, os, re, sys, collections
+import csv, glob, os, re, sys, collections, zipfile
 import circuit
 F = sys.argv[1]
 ok = True
@@ -7,6 +7,19 @@ def check(cond, msg):
     global ok
     print(("ok   " if cond else "FAIL ") + msg)
     ok = ok and cond
+# everything is there, and the zip holds the same files as the folder
+want = ["gerbers/vt1-" + n for n in ("F_Cu.gtl", "In1_Cu.g1", "In2_Cu.g2", "B_Cu.gbl", "F_Mask.gts", "B_Mask.gbs", "F_Paste.gtp", "B_Paste.gbp",
+        "F_Silkscreen.gto", "B_Silkscreen.gbo", "Edge_Cuts.gm1", "PTH.drl", "NPTH.drl", "job.gbrjob", "netlist.d356")]
+more = ["gerbers/vt1-PTH-drl_map.pdf", "gerbers/vt1-NPTH-drl_map.pdf"] + ["assembly/VT1_" + n for n in (
+        "BOM.csv", "BOM.xlsx", "pick_and_place.csv", "assembly_drawing.pdf", "offboard_parts.csv")] + ["docs/VT1_" + n for n in (
+        "board.step", "board_layers.pdf", "schematic.pdf", "board_statistics.txt", "design_rule_check.txt", "electrical_rule_check.txt",
+        "top.png", "bottom.png", "angle.png")]
+gone = [n for n in want + more if not os.path.isfile(os.path.join(F, n)) or not os.path.getsize(os.path.join(F, n))]
+check(not gone, "all %d files written %s" % (len(want + more), gone or ""))
+with zipfile.ZipFile(os.path.join(F, "VT1_gerbers.zip")) as z:
+    same = sorted(z.namelist()) == sorted(os.path.basename(n) for n in want) and all(
+        z.read(os.path.basename(n)) == open(os.path.join(F, n), "rb").read() for n in want)
+check(same, "VT1_gerbers.zip holds the same %d layer, drill, job and netlist files" % len(want))
 # Gerber extents (format 4.6, mm)
 for f in sorted(glob.glob(os.path.join(F, "gerbers", "vt1-*.g*"))):
     if f.endswith(".gbrjob"):
@@ -46,6 +59,14 @@ check(refs == fitted, "placement file lists exactly the %d fitted parts (missing
 px = [float(r["PosX"]) for r in rows]; py = [float(r["PosY"]) for r in rows]
 check(min(px) >= 0 and max(px) <= 150 and min(py) >= 0 and max(py) <= 100, "placements inside the board: x %.1f..%.1f  y %.1f..%.1f" % (min(px), max(px), min(py), max(py)))
 check({r["Side"] for r in rows} == {"top"}, "all parts on the top side")
+# every position against the board file itself (there, y runs downwards from the back edge)
+at = {}
+for blk in open(os.path.join(F, "..", "kicad", "vt1.kicad_pcb"), encoding="utf-8").read().split("\n\t(footprint ")[1:]:
+    m = re.search(r"\n\t\t\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)", blk)
+    at[re.search(r'\(property "Reference" "([^"]+)"', blk).group(1)] = (float(m.group(1)), 100 - float(m.group(2)), float(m.group(3) or 0))
+off = [r["Ref"] for r in rows if abs(float(r["PosX"]) - at[r["Ref"]][0]) > 0.001 or abs(float(r["PosY"]) - at[r["Ref"]][1]) > 0.001
+       or abs((float(r["Rot"]) - at[r["Ref"]][2] + 180) % 360 - 180) > 0.01]
+check(not off, "all %d placements agree with the board file %s" % (len(rows), off[:8] or ""))
 bom = list(csv.DictReader(open(os.path.join(F, "assembly", "VT1_BOM.csv"), encoding="utf-8-sig")))
 brefs = {x for r in bom for x in r["Designator"].split(",")}
 check(brefs == fitted and sum(int(r["Qty"]) for r in bom) == len(fitted), "BOM designators match the placement file (%d parts, %d lines)" % (len(brefs), len(bom)))

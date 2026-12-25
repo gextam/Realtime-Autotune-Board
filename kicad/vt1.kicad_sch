@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "VT-1 vocal pitch corrector pedal")
-		(date "2026-12-20")
-		(rev "A")
+		(date "2026-12-25")
+		(rev "B")
 	)
 	(lib_symbols)
 	(text ""

@@ -1,12 +1,14 @@
 """VT-1 board generator: placement, planes, rules -> KiCad board + Specctra DSN; then imports the routed session.
 
   python pcb.py place  <outdir>     build board, place parts, write vt1.kicad_pcb + vt1.dsn
+  python pcb.py shift  <outdir>     a fixed position changed after routing: move those parts and lead their tracks along
   python pcb.py finish <outdir>     import vt1.ses, add outer ground pours and labels, fill, save
 """
 import os, sys, math, json, collections
 import pcbnew
 from kisym import FPDIR
 from circuit import build
+from sch import REV
 
 W, H = 150.0, 100.0
 mm = pcbnew.FromMM
@@ -29,16 +31,20 @@ POS = {
     "U3": (88.0, 31.0, 0), "U1": (114.0, 32.0, 0), "U2": (136.0, 22.0, 0), "U8": (136.0, 39.0, 0), "U18": (135.0, 11.5, 0),
     # digital + user interface
     "U17": (122.0, 61.0, 0), "J7": (143.0, 52.0, 90), "J8": (147.5, 59.0, 0), "SW3": (140.5, 63.0, 0), "SW2": (140.5, 71.0, 0),
-    "SW1": (120.0, 82.0, 0), "J4": (92.0, 72.0, 90), "J5": (72.0, 95.0, 0),
+    "SW1": (120.0, 82.0, 0), "J4": (92.0, 72.0, 90), "J5": (70.7, 95.0, 0),
     "TP16": (70.0, 5.0, 0), "TP17": (146.5, 78.0, 0),
 }
 # indicator LEDs are found by their anode net (their reference numbers move when diodes are added elsewhere)
 LED_POS = {"LED48_A": (78.0, 56.0, 0), "LED_CLIP_A": (78.0, 64.0, 0), "LED_FLAT_A": (86.0, 64.0, 0), "LED_TUNE_A": (93.0, 64.0, 0),
-           "LED_SHARP_A": (100.0, 64.0, 0), "LED_ACTIVE_A": (82.0, 95.0, 0)}
+           "LED_SHARP_A": (100.0, 64.0, 0), "LED_ACTIVE_A": (78.0, 95.0, 0)}
+# the small parts of the footswitch and of the ON lamp stay where they were routed (found by their nets, like the LEDs)
+NET_POS = {("+3V3", "FSW_R"): (71.2, 90.6, 0), ("FSW_R", "FOOTSW"): (75.2, 90.6, 0), ("FOOTSW", "GND"): (73.6, 88.2, 180),
+           ("LED_ACTIVE", "LED_ACTIVE_A"): (87.27, 94.2, 270)}
 TP_NEAR = {"TP1": "U1.3", "TP2": "U1.1", "TP3": "U2.1", "TP4": "U3.23", "TP5": "U3.15", "TP6": "U4.1", "TP7": "U6.1", "TP8": "U5.1",
            "TP9": "U7.5", "TP10": "Q1.2", "TP11": "Y1.3", "TP12": "U12.33", "TP13": "U12.34", "TP14": "U12.32", "TP15": "U13.5"}
 FIDUCIALS = [(90.0, 3.5), (11.0, 97.2), (139.0, 97.2)]
 OLED_OUTLINE = (82.3, 70.5, 109.3, 97.5)      # module body above the board (drawn on the fabrication layer)
+FLAT = ("_0603_", "_0805_", "_1206_", "SOT-23", "SOIC", "SSOP", "QFN", "QFP", "TestPoint", "Fiducial")   # parts that fit under it
 
 NETCLASSES = {   # name: (track, clearance, via dia, via drill, nets)
     # rails end on 0.5 mm pitch pins, so they are routed at pad width; the wide class only touches large pads
@@ -105,6 +111,14 @@ def world_pads(fp, x, y, rot):
     for num, pl in geometry(fp)["pads"].items():
         out[num] = [(x + rot_xy(a, b, rot)[0], y + rot_xy(a, b, rot)[1]) for a, b in pl]
     return out
+
+
+def under_display(parts):
+    """Lamps and tall parts that reach under the display module, which stands on J4 about 11 mm above the board.
+    parts: [(ref, footprint, box)]. The design-rule check cannot see this: the module is not a part of the board."""
+    x0, y0, x1, y1 = OLED_OUTLINE
+    return [ref for ref, fp, bx in parts if ref != "J4" and not any(k in fp for k in FLAT)
+            and bx[0] < x1 + 0.5 and bx[2] > x0 - 0.5 and bx[1] < y1 + 0.5 and bx[3] > y0 - 0.5]
 
 
 # ---------------------------------------------------------------- placer
@@ -215,6 +229,8 @@ class Placer:
         for ref, p in d.parts.items():
             if "LED_D3.0mm" in p.fp:
                 POS[ref] = LED_POS[[n for n in p.nets.values() if n in LED_POS][0]]
+            elif tuple(p.nets.values()) in NET_POS:
+                POS[ref] = NET_POS[tuple(p.nets.values())]
         for ref, (x, y, rot) in POS.items():
             hit = self.collides(world_box(d.parts[ref].fp, x, y, rot))
             if hit and not (hit == "edge" and ref[0] in "JH"):
@@ -249,6 +265,7 @@ class Placer:
                 problems.append("unresolved anchors: %s" % rest)
                 break
             pending = rest
+        problems += ["%s stands under the display" % r for r in under_display([(r, d.parts[r].fp, bx) for r, bx in self.boxes.items()])]
         return problems
 
 
@@ -583,6 +600,68 @@ def stage_place(out):
     print("placed %d parts, %d problems, dsn export %s" % (len(pl.placed), len(problems), ok))
 
 
+def stage_shift(out):
+    """Move parts whose fixed position changed after routing, and lead their tracks to the new pads. 'finish' comes next.
+
+    For small moves only: a track is stretched while the new pad is still in line with it, else it gets one 45 degree bend.
+    Everything else on the board stays exactly as it was. The design-rule check decides whether the result fits."""
+    d = build()
+    pl = Placer(d)
+    for pr in pl.run():
+        print("PLACEMENT PROBLEM:", pr)
+    jp = os.path.join(out, "placement.json")
+    old = json.load(open(jp))
+    moved = [ref for ref in pl.placed if list(pl.placed[ref]) != old[ref]]
+    for ref in moved:
+        print("moving %s from %s to %s" % (ref, old[ref], list(pl.placed[ref])))
+    for name in ("vt1", "vt1_polished"):
+        path = os.path.join(out, name + ".kicad_pcb")
+        b = pcbnew.LoadBoard(path)
+        for f in [f for f in b.GetFootprints() if f.GetReference() in moved]:
+            ref = f.GetReference()
+            x, y, rot = pl.placed[ref]
+            was = [pad.GetPosition() for pad in f.Pads()]
+            f.SetPosition(V(x, y))
+            f.SetOrientationDegrees(rot)
+            for pad, p0 in zip(f.Pads(), was):
+                lead_tracks(b, "%s.%s" % (ref, pad.GetNumber()), pad, p0)
+            # loose ground stitching vias that the part would now stand on
+            x0, y0, x1, y1 = world_box(d.parts[ref].fp, x, y, rot)
+            ends = {(e.x, e.y) for t in b.GetTracks() if t.GetClass() != "PCB_VIA" for e in (t.GetStart(), t.GetEnd())}
+            for v in [v for v in b.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetname() == "GND"]:
+                q = v.GetPosition()
+                if mm(x0) < q.x < mm(x1) and mm(y0) < q.y < mm(y1) and (q.x, q.y) not in ends:
+                    b.Remove(v)
+                    print("   %s: ground via at (%.2f, %.2f) removed under %s" % (name, pcbnew.ToMM(q.x), pcbnew.ToMM(q.y), ref))
+        pcbnew.SaveBoard(path, b)
+    json.dump(pl.placed, open(jp, "w"), indent=0)
+
+
+def lead_tracks(b, what, pad, p0):
+    """Tracks that ended at p0, where this pad used to be, are led to where it is now."""
+    p1 = pad.GetPosition()
+    for t in [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetNetCode() == pad.GetNetCode()]:
+        if p0 == p1 or p0 not in (t.GetStart(), t.GetEnd()):
+            continue
+        far = t.GetEnd() if t.GetStart() == p0 else t.GetStart()
+        dx, dy = far.x - p1.x, far.y - p1.y
+        bend = p1
+        if p0.x == far.x and dx:                                     # upright track
+            bend = pcbnew.VECTOR2I(far.x, p1.y + int(math.copysign(abs(dx), dy)))
+        elif p0.y == far.y and dy:                                   # level track
+            bend = pcbnew.VECTOR2I(p1.x + int(math.copysign(abs(dy), dx)), far.y)
+        elif p0.x != far.x and p0.y != far.y and abs(dx) != abs(dy):
+            print("PLACEMENT PROBLEM: no simple way to lead %s to %s" % (pad.GetNetname(), what))
+            continue
+        t.SetStart(bend)
+        t.SetEnd(far)
+        if bend != p1:
+            n = pcbnew.PCB_TRACK(b)
+            n.SetStart(p1); n.SetEnd(bend); n.SetLayer(t.GetLayer()); n.SetWidth(t.GetWidth()); n.SetNet(t.GetNet())
+            b.Add(n)
+        print("   %s led to %s%s" % (pad.GetNetname(), what, " with a bend" if bend != p1 else ""))
+
+
 def stage_finish(out):
     path = os.path.join(out, "vt1_polished.kicad_pcb")
     if not os.path.exists(path):
@@ -600,7 +679,7 @@ def stage_finish(out):
 def labels(b):
     text(b, "VT-1", 80, 4.6, 2.2, bold=True)
     text(b, "VOCAL PITCH CORRECTOR", 80, 8.4, 1.0)
-    text(b, "rev A  2026", 80, 10.6, 0.9)
+    text(b, "rev %s  2026" % REV, 80, 10.6, 0.9)
     text(b, "DC IN 9-12V  CENTRE NEGATIVE", 80.5, 14.2, 0.9)
     text(b, "MIC IN", 21.5, 3.2, 1.2, bold=True)
     text(b, "OUT", 53.5, 3.2, 1.2, bold=True)
@@ -652,6 +731,6 @@ def tidy_silk(b, out):
 
 if __name__ == "__main__":
     stage, out = sys.argv[1], sys.argv[2]
-    {"place": stage_place, "merge": stage_merge, "polish": stage_polish, "finish": stage_finish}[stage](out)
+    {"place": stage_place, "shift": stage_shift, "merge": stage_merge, "polish": stage_polish, "finish": stage_finish}[stage](out)
     sys.stdout.flush()
     os._exit(0)

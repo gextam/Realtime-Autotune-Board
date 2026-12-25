@@ -5,7 +5,9 @@ T="$(cd "$(dirname "$0")" && pwd)"; B="$T/../build"
 cd "$T"
 sh schrun.sh 2>&1 | grep -v "FutureWarning\|warnings.warn\|^sheet" || exit 1
 python projfix.py ../build/pcb >/dev/null
-timeout 200 "$KP/python.exe" link.py ../build/pcb/vt1_routed.kicad_pcb ../kicad ../build/vt1.net 2>&1 | grep -v "memory leak" | tail -2
+timeout 200 "$KP/python.exe" link.py ../build/pcb/vt1_routed.kicad_pcb ../kicad ../build/vt1.net > "$B/link.log" 2>&1 ||
+  { tail -5 "$B/link.log"; echo "STOPPED: the finished board was not written"; exit 1; }
+grep -v "memory leak" "$B/link.log" | tail -2
 # check a copy that has library tables, so the library comparisons run too
 mkdir -p "$B/libchk" && rm -f "$B/libchk/"* && cp ../kicad/* "$B/libchk/" && cp "$B/erc/fp-lib-table" "$B/erc/sym-lib-table" "$B/libchk/"
 cd "$B/libchk" || exit 1

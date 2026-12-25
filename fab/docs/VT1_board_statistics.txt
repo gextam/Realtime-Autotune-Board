@@ -1,6 +1,6 @@
 PCB statistics report
 =====================
-- Date: 12/20/2026 11:12:25 PM
+- Date: 12/25/2026 7:08:44 AM
 - Project: vt1
 - Board name: vt1
 
@@ -9,8 +9,8 @@ Board
 - Width: 150.0000 mm
 - Height: 100.0000 mm
 - Area: 14992.262 mm²
-- Front copper area: 11995.527 mm²
-- Back copper area: 13575.358 mm²
+- Front copper area: 11992.603 mm²
+- Back copper area: 13575.083 mm²
 - Min track clearance: 0.2016 mm
 - Min track width: 0.2000 mm
 - Min drill diameter: 0.2000 mm
@@ -31,7 +31,7 @@ Pads
 
 Vias
 ----
-- Through vias: 590
+- Through vias: 589
 - Blind vias: 0
 - Buried vias: 0
 - Micro vias: 0
@@ -51,7 +51,7 @@ Drill holes
 
 | Count | Shape |    X Size |    Y Size | Plated | Via/Pad | Start Layer | Stop Layer |
 |-------|-------|-----------|-----------|--------|---------|-------------|------------|
-|   588 | Round | 0.3000 mm | 0.3000 mm |    PTH |     Via |        F.Cu |       B.Cu |
+|   587 | Round | 0.3000 mm | 0.3000 mm |    PTH |     Via |        F.Cu |       B.Cu |
 |    36 | Round | 0.2000 mm | 0.2000 mm |    PTH |     Pad |        F.Cu |       B.Cu |
 |    32 | Round | 0.5000 mm | 0.5000 mm |    PTH |     Pad |        F.Cu |       B.Cu |
 |    24 | Round | 0.8500 mm | 0.8500 mm |    PTH |     Pad |        F.Cu |       B.Cu |

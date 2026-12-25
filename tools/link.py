@@ -6,7 +6,8 @@ import os, sys, json, shutil
 import pcbnew
 from sexpr import parse, get, getall
 import circuit
-from sch import uid, SHEETS, DATE
+from sch import uid, SHEETS, DATE, REV
+from pcb import under_display, world_box
 
 src, out = sys.argv[1], sys.argv[2]
 d = circuit.build()
@@ -44,11 +45,20 @@ for f in b.GetFootprints():
                 b.Add(ni)
             pad.SetNet(ni)
             m += 1
+boxes = []
+for f in b.GetFootprints():
+    if f.GetReference() in d.parts:
+        fp, at = d.parts[f.GetReference()].fp, f.GetPosition()
+        boxes.append((f.GetReference(), fp, world_box(fp, pcbnew.ToMM(at.x), pcbnew.ToMM(at.y), f.GetOrientationDegrees())))
+hidden = under_display(boxes)
+if hidden:
+    print("NOT WRITTEN, these stand under the display:", ", ".join(hidden), flush=True)
+    os._exit(1)
 ds = b.GetDesignSettings()
 ds.SetAuxOrigin(pcbnew.VECTOR2I(pcbnew.FromMM(0), pcbnew.FromMM(100)))      # lower-left board corner
 tb = b.GetTitleBlock()
 tb.SetTitle("VT-1 vocal pitch corrector pedal")
-tb.SetRevision("A")
+tb.SetRevision(REV)
 tb.SetDate(DATE)
 tb.SetComment(0, "4 layers, 1.6 mm, 150 x 100 mm")
 os.makedirs(out, exist_ok=True)

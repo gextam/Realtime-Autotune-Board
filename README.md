@@ -169,6 +169,10 @@ The display, drawn by the same code that runs in the pedal:
 
 ## Ordering
 
+**Order rev B** (printed on the board under its name). On rev A the green ON lamp D23 stood partly under the display
+module and could not reach the cover. Rev B moves it 4 mm and the footswitch connector J5 beside it 1.3 mm. The circuit
+and the parts list are the same.
+
 **Bare board:** upload [VT1_gerbers.zip](fab/VT1_gerbers.zip?raw=true) and choose:
 
 | Option | Value |
@@ -418,8 +422,10 @@ Checked:
 - Board: KiCad design rule check 0 violations, 0 unconnected nets, 0 differences between schematic and board;
   electrical rule check 0 violations ([design rule report](fab/docs/VT1_design_rule_check.txt),
   [electrical rule report](fab/docs/VT1_electrical_rule_check.txt), [board statistics](fab/docs/VT1_board_statistics.txt)).
-- Factory files: Gerber extents, outline, drill sizes, and that BOM and pick-and-place list the same 322 parts
-  (`tools/fabcheck.py`).
+- Lamps and display: no lamp and no tall part stands under the display module (`tools/link.py` refuses to write such a
+  board).
+- Factory files: Gerber extents, outline, drill sizes, that BOM and pick-and-place list the same 322 parts, and that
+  every position and the zip agree with the board (`tools/fabcheck.py`).
 - Pitch correction: the 31 checks under [Simulation and tests](#simulation-and-tests).
 - Firmware for the processor: all 15 source files compile for the Cortex-M7 against ST's official register headers
   with no warnings (gcc 14.2 and clang 21, `-Wall -Wextra`). 24 compile-time checks in `firmware/src/regcheck.c` confirm
@@ -443,7 +449,8 @@ Not checked:
 The circuit lives in `tools/circuit.py` (parts, values, nets, part numbers). `tools/pcb.py` places the parts and
 prepares the board for routing with [Freerouting](https://github.com/freerouting/freerouting) 1.8.0 (not included:
 download its jar from the Freerouting releases page), `tools/sch.py` draws the schematic, `tools/release_check.sh`
-runs all KiCad checks, and `tools/fab.sh` + `tools/bom.py` + `tools/fabcheck.py` rebuild and verify `fab/`.
+runs all KiCad checks, and `tools/fab.sh` + `tools/bom.py` + `tools/fabcheck.py` rebuild and verify `fab/`. If a
+fixed part moves a few millimetres after routing, `pcb.py shift` and `pcb.py finish` lead its tracks along.
 `tools/pages.py` and `tools/readme_parts.py` refresh the pictures and the parts list on this page. The scripts expect
 KiCad 10 in its default per-user folder on Windows; set `KICAD_DIR` if yours is elsewhere. The KiCad files in `kicad/`
 can also be edited by hand in KiCad 10, but then the scripts must not be re-run or they overwrite the edits.

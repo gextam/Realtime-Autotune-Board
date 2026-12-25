@@ -19,7 +19,8 @@ ROW = 8.89
 SHEETS = [("power", "Power supplies"), ("preamp", "Microphone input and preamplifier"), ("adc", "A/D converter and audio clock"),
           ("dac", "D/A converter and balanced output"), ("mcu", "Processor, controls, USB"), ("mech", "Test points and mounting")]
 PAPERS = [("A3", 420, 297), ("A2", 594, 420), ("A1", 841, 594), ("A0", 1189, 841)]
-DATE = "2026-12-20"
+DATE = "2026-12-25"
+REV = "B"        # B: ON lamp moved out from under the display
 
 
 def uid(*k):
@@ -211,8 +212,8 @@ class Page:
         libs = "\n".join("\t\t" + dump([s[0], sym] + s[2:], 2) for sym, s in self.libs.items())
         body = "\n".join("\t" + it for it in self.items)
         txt = ('(kicad_sch (version 20250114) (generator "vt1gen") (generator_version "9.0")\n\t(uuid "%s")\n\t(paper "%s")\n'
-               '\t(title_block (title %s) (date "%s") (rev "A") (comment 1 "VT-1 vocal pitch corrector pedal") (comment 2 %s))\n'
-               '\t(lib_symbols\n%s\n\t)\n%s\n)\n') % (self.uuid, paper, q(self.title), DATE,
+               '\t(title_block (title %s) (date "%s") (rev "%s") (comment 1 "VT-1 vocal pitch corrector pedal") (comment 2 %s))\n'
+               '\t(lib_symbols\n%s\n\t)\n%s\n)\n') % (self.uuid, paper, q(self.title), DATE, REV,
                                                   q("Generated from tools/circuit.py - edit the source, not this file"), libs, body)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(txt)
@@ -477,8 +478,8 @@ def root_sheet(out, root_uuid, pages):
                      % (q(s), n(142.24 + j * 3.81), "2.5" if j == 0 else "1.6", "2.5" if j == 0 else "1.6", " (bold yes)" if j == 0 else "", uid("rootnote", j)))
     items.append('(sheet_instances (path "/" (page "1")))')
     txt = ('(kicad_sch (version 20250114) (generator "vt1gen") (generator_version "9.0")\n\t(uuid "%s")\n\t(paper "A4")\n'
-           '\t(title_block (title "VT-1 vocal pitch corrector pedal") (date "%s") (rev "A"))\n\t(lib_symbols)\n%s\n)\n'
-           % (root_uuid, DATE, "\n".join("\t" + it for it in items)))
+           '\t(title_block (title "VT-1 vocal pitch corrector pedal") (date "%s") (rev "%s"))\n\t(lib_symbols)\n%s\n)\n'
+           % (root_uuid, DATE, REV, "\n".join("\t" + it for it in items)))
     with open(os.path.join(out, PROJECT + ".kicad_sch"), "w", encoding="utf-8", newline="\n") as f:
         f.write(txt)
 

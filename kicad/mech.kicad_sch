@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Test points and mounting")
-		(date "2026-12-20")
-		(rev "A")
+		(date "2026-12-25")
+		(rev "B")
 		(comment 1 "VT-1 vocal pitch corrector pedal")
 		(comment 2 "Generated from tools/circuit.py - edit the source, not this file")
 	)
